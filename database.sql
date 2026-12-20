@@ -1,21 +1,23 @@
--- قاعدة البيانات الخاصة بتطبيق سجل الطلاب
-CREATE DATABASE IF NOT EXISTS it_lab4_registry
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS abdullah_store CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE abdullah_store;
 
-USE it_lab4_registry;
-
-CREATE TABLE IF NOT EXISTS learners (
-    learner_id INT AUTO_INCREMENT PRIMARY KEY,
-    learner_name VARCHAR(100) NOT NULL,
-    learner_age INT NOT NULL,
-    learner_status TINYINT(1) NOT NULL DEFAULT 1,
-    learner_grade DECIMAL(5,2) NOT NULL
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(60) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('admin','enduser') NOT NULL DEFAULT 'enduser',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- بيانات أولية للتجربة
-INSERT INTO learners (learner_name, learner_age, learner_status, learner_grade)
-VALUES
-('سامي عبدالله', 20, 1, 92.50),
-('مريم علي', 17, 1, 86.00),
-('فهد حسن', 22, 0, 48.00);
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    discount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    image VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Default admin: username admin, password Admin@123
+INSERT IGNORE INTO users (username, password_hash, role)
+VALUES ('admin', '$2y$12$AUvcsbFMVNUOSa4eZUf8Y.qyQDWVUPiwONPdmu67ZSEvB20LmE0Mm', 'admin');
